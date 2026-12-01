@@ -4,9 +4,9 @@ Binary classification pipeline comparing **Random Forest**, **Support Vector Cla
 
 ## Project Overview
 
-* **Dataset:** UCI Mushroom Dataset (`edible = 0`, `poisonous = 1`)
-* **Preprocessing:** Missing value (`?`) removal, constant column filtering (`veil-type`), and model-specific categorical encoding (`OrdinalEncoder` for tree-based models, `OneHotEncoder` for SVC and KNN)
-* **Models Evaluated:** `RandomForestClassifier`, `SVC`, and `KNeighborsClassifier`
+- **Dataset:** UCI Mushroom Dataset (`edible = 0`, `poisonous = 1`)
+- **Preprocessing:** Missing value (`?`) removal (`stalk-root`), constant column filtering (`veil-type`), and model-specific categorical encoding (`OrdinalEncoder` for tree-based models, `OneHotEncoder` for SVC and KNN)
+- **Models Evaluated:** `RandomForestClassifier`, `SVC`, and `KNeighborsClassifier`
 
 ## Repository Structure
 
@@ -23,7 +23,7 @@ Binary classification pipeline comparing **Random Forest**, **Support Vector Cla
 1. **Clone this repository:**
 
    ```bash
-   git clone [https://github.com/atta-rahimi/mushroom-classification.git](https://github.com/atta-rahimi/mushroom-classification.git)
+   git clone https://github.com/atta-rahimi/mushroom-classification.git
    cd mushroom-classification
    ```
 
@@ -35,8 +35,16 @@ Binary classification pipeline comparing **Random Forest**, **Support Vector Cla
    pip install -r requirements.txt
    ```
 
-3. **Launch Jupyter and run `notebooks/Mushroom_Classification.ipynb` from top to bottom:**
+3. **Launch Jupyter from the repository root and run `notebooks/Mushroom_Classification.ipynb` from top to bottom:**
 
    ```bash
-   python -m notebook notebooks/Mushroom_Classification.ipynb
+   jupyter notebook notebooks/Mushroom_Classification.ipynb
    ```
+
+## Results Summary
+
+| Model | Encoding | Test Accuracy (21 / Top 5) | Test Recall (21 / Top 5) |
+| :--- | :--- | :---: | :---: |
+| **Random Forest** | `OrdinalEncoder` | 100.0% / 99.82% | 100.0% / 99.54% |
+| **SVC (`linear`)** | `OneHotEncoder` | 100.0% / 99.65% | 100.0% / 99.07% |
+| **K-Nearest Neighbors (`k=3`)** | `OneHotEncoder` | 100.0% / 99.82% | 100.0% / 99.54% |
